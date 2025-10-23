@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="th" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday แป้ง! 🎉</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-100%); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        @keyframes slideOut {
+            from { opacity: 1; transform: translateX(0); }
+            to { opacity: 0; transform: translateX(100%); }
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+        
+        @keyframes letterFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            25% { transform: translateY(-20px) rotate(5deg); }
+            50% { transform: translateY(-10px) rotate(-3deg); }
+            75% { transform: translateY(-15px) rotate(2deg); }
+        }
+        
+        @keyframes letterBounce {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-5px) scale(1.02); }
+        }
+        
+        .fade-in { animation: fadeIn 0.8s ease-out; }
+        .slide-in { animation: slideIn 0.6s ease-out; }
+        .slide-out { animation: slideOut 0.6s ease-in; }
+        .bounce { animation: bounce 2s infinite; }
+        .sparkle { animation: sparkle 1.5s infinite; }
+        .letter-float { animation: letterFloat 4s ease-in-out infinite; }
+        .letter-bounce { animation: letterBounce 2s ease-in-out infinite; }
+        
+        .hidden { display: none; }
+        
+        .gradient-text {
+            background: linear-gradient(45deg, #ec4899, #f97316, #eab308);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Mobile Responsive Styles */
+        @media (max-width: 768px) {
+            .letter-float {
+                font-size: 2rem !important;
+            }
+            
+            .sparkle {
+                font-size: 1rem !important;
+            }
+            
+            .mobile-letter {
+                width: 280px !important;
+                height: 200px !important;
+            }
+            
+            .mobile-letter-content {
+                width: 300px !important;
+                height: 400px !important;
+                font-size: 0.875rem !important;
+            }
+            
+            .mobile-title {
+                font-size: 2.5rem !important;
+            }
+            
+            .mobile-subtitle {
+                font-size: 1.25rem !important;
+            }
+            
+            .mobile-button {
+                padding: 0.75rem 1.5rem !important;
+                font-size: 1rem !important;
+            }
+            
+            .mobile-spacing {
+                margin-bottom: 1.5rem !important;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .mobile-letter {
+                width: 260px !important;
+                height: 180px !important;
+            }
+            
+            .mobile-letter-content {
+                width: 280px !important;
+                height: 380px !important;
+            }
+            
+            .mobile-title {
+                font-size: 2rem !important;
+            }
+            
+            .mobile-main-title {
+                font-size: 3rem !important;
+            }
+        }
+    </style>
+</head>
+<body class="h-full bg-black text-white font-sans overflow-hidden">
+    <!-- หน้าแรก -->
+    <main id="welcomePage" class="h-full flex flex-col items-center justify-center relative">
+        <!-- ดาวประดับ -->
+        <div class="absolute top-10 left-10 text-pink-400 text-2xl sparkle">✨</div>
+        <div class="absolute top-20 right-20 text-pink-300 text-xl sparkle" style="animation-delay: 0.5s;">⭐</div>
+        <div class="absolute bottom-20 left-20 text-pink-500 text-lg sparkle" style="animation-delay: 1s;">💫</div>
+        <div class="absolute bottom-10 right-10 text-pink-400 text-2xl sparkle" style="animation-delay: 1.5s;">✨</div>
+        
+        <div class="text-center fade-in px-4">
+            <h1 class="text-6xl md:text-8xl mobile-main-title font-bold mb-8 gradient-text">
+                🎂
+            </h1>
+            <h2 class="text-3xl md:text-4xl mobile-title font-bold mb-4 text-pink-300">
+                มีอะไรพิเศษรออยู่...
+            </h2>
+            <p class="text-xl mobile-subtitle text-gray-300 mb-12">
+                กดปุ่มเพื่อเปิดความประทับใจ
+            </p>
+            
+            <button 
+                id="enterBtn"
+                class="bg-gradient-to-r from-pink-500 to-pink-600 hover:from-pink-600 hover:to-pink-700 text-white font-bold py-4 px-8 mobile-button rounded-full text-xl transition-all duration-300 transform hover:scale-105 bounce shadow-lg shadow-pink-500/25"
+            >
+                เปิดเลย! 🎉
+            </button>
+        </div>
+    </main>
+
+    <!-- หน้าจดหมาย -->
+    <main id="letterPage" class="h-full flex flex-col items-center justify-center relative hidden">
+        <!-- พื้นหลังจดหมายลอย -->
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="letter-float absolute top-20 left-10 text-6xl opacity-70">💌</div>
+            <div class="letter-float absolute top-40 right-20 text-4xl opacity-50" style="animation-delay: 1s;">✉️</div>
+            <div class="letter-float absolute bottom-32 left-20 text-5xl opacity-60" style="animation-delay: 2s;">💌</div>
+            <div class="letter-float absolute bottom-20 right-10 text-3xl opacity-40" style="animation-delay: 1.5s;">✉️</div>
+            <div class="letter-float absolute top-60 left-1/2 text-4xl opacity-50" style="animation-delay: 0.5s;">💌</div>
+        </div>
+        
+        <div class="text-center z-10 px-4">
+            <h1 class="text-4xl md:text-5xl mobile-title font-bold mb-6 gradient-text fade-in">
+                จดหมายพิเศษสำหรับแป้ง 💌
+            </h1>
+            
+            <p class="text-xl mobile-subtitle text-pink-300 mb-8 mobile-spacing fade-in" style="animation-delay: 0.3s;">
+                ลองเปิดดูสิ มีอะไรพิเศษรออยู่...
+            </p>
+            
+            <!-- จดหมายใหญ่กลางหน้า -->
+            <div class="relative mb-8">
+                <div 
+                    id="mainLetter" 
+                    class="w-72 h-56 mobile-letter mx-auto bg-gradient-to-br from-pink-100 to-pink-200 rounded-lg shadow-2xl cursor-pointer transform transition-all duration-500 hover:scale-105 letter-bounce border-4 border-pink-300"
+                >
+                    <div class="h-full flex flex-col items-center justify-center text-pink-800">
+                        <div class="text-6xl mb-2">💌</div>
+                        <div class="text-lg font-bold">สำหรับแป้ง</div>
+                        <div class="text-sm opacity-70">คลิกเพื่อเปิด</div>
+                    </div>
+                </div>
+                
+                <!-- เนื้อหาจดหมาย (ซ่อนไว้) -->
+                <div 
+                    id="letterContent" 
+                    class="absolute inset-0 w-80 h-80 mobile-letter-content mx-auto bg-white rounded-lg shadow-2xl p-6 text-gray-800 text-base leading-relaxed hidden transform scale-95 opacity-0 transition-all duration-500"
+                >
+                    <div class="h-full overflow-y-auto pb-4">
+                        <div class="text-center mb-6">
+                            <div class="text-4xl mb-2">🎂</div>
+                            <div class="font-bold text-pink-600 text-xl">ถึงแป้ง</div>
+                        </div>
+                        <p class="mb-4 text-sm leading-relaxed">
+                            เเป้งยังจำตอนวันสัมภาษณ์ได้ไหมตอนเเรกอะเราก็นั่งไปนะเเต่ว่าเราเห็นเเป้งอะนั่งคนเดียวเราเลยเข้าไปคุยด้วยสะเลย
+                            คุยไปคุยมาเรารู้สึกว่าคุยด้วยเเล้วมันสบายใจมากกกสุดท้ายเราก็หลงตั้งเเต่ตอนนั้นเลยละ
+                        </p>
+                        <p class="mb-4 text-sm leading-relaxed">
+                            เเต่ว่าเรากะจะไม่ขอ IG เเป้งนะ เเต่เเป้งก็ขอไอจีเราเเต่ว่าเราก็ยังจำได้นะว่าเเป้งบอกคุยเมรคเฟรน55 
+                            เเป้งเป็นคนเเรกเลยละที่เป็น ผญ ขอ IG เราครั้งเเรก เราไม่เคยโดนใครขอ IG มาก่อน
+                        </p>
+                        <p class="mb-4 text-sm leading-relaxed">
+                            เเต่ว่าเย็นวันเเยกย้ายอะเรานั่งคิดเลยนะว่าจะทักไหมสุดท้ายก็ตอบโน๊ตเเป้งเเล้วก็อีก2วันก่อนทักมาจีบอะเรานั่งคิดกุมขมับเลยว่าจะทักไหมสุดท้ายก็ทักนี้ลั
+                        </p>
+                        <p class="mb-4 text-sm leading-relaxed">
+                            ช่วงเวลาที่เราได้คุยกับเเป้งเราไม่เเปลกใจหรอกว่าเเป้งตอบช้าเราเเอบไปถ่ามเพื่อนเเป้งมา55เเล้วก็ได้รู้ว่าเเป้งสอบเราเลยอยากให้กำลังใจเเป้ง
+                            คอยเป็นห่วเเป้งเป็นห่วงจริงนะเชื่อกันหน่อยสิน้าาาา
+                        </p>
+
+                        <p class="mb-4 text-sm leading-relaxed">
+                            เเป้งสุดท้ายเเล้วนะ เราชอบเเป้งนะ สิ่งที่เราอยากขอคือขอจีบเเป้งได้ไหม ไม่จำเป็นต้องรีบเเฟนกันเมื่อถึงจุดใดจุดหนึ่งมันจะถึงเวลาเอง
+                            ถ้าเเป้งอนุญาติให้พิมพ์ ได้ กลับมานะ เเต่ว่าถ้าเเป้งดูเเล้วมันเป็นไปไม่ได้จริงๆไม่ต้องพิมพ์ไรมานะเราจะยอมรับความจริงเเล้วใช้ชีวิตต่อไป
+                        </p>
+
+                         <p class="mb-4 text-sm leading-relaxed">
+                            ประโยคสุดท้าไม่ได้คุยกันเเล้ว
+                            เเป้งขอบคุณจริงๆนะกลับช่วงเวลาที่ผ่านมาเรามีความมีความสุขมากทีไ่ด้คุยกับเเป้งได้เทคเเครเเป้งได้ให้กำลังใจเราไม่รู้ว่าหลังจากนนี้จะเป็นยังไง
+                            เเต่เเป้งอย่าลืมดูเเลตัวเองดีดีนะเรียน dii มันเหนื่อยน้าาาอย่าลืมเเบ่งเวลาด้วยน้าาดูเเลตัวเองรักษาสุขภาพด้วย เพื่อ เด็กน้อยคนนี้จะไม่ได้ทักมาเเล้วนะ 
+                            ขอให้เเป้งโชคดีนะขอให้เจอคนที่ดีกว่าเราละ โชคดีนะเเป้ง เรารักเเป้งนะ ถ้าไปเจอกันในคณะเดียวกันอย่าเมินกันละ 55 
+                        </p>
+
+
+                        <div class="text-center mt-6 mb-4">
+                            <div class="text-lg font-bold text-pink-600 mb-2">Happy Birthday! 🎉</div>
+                            <div class="text-sm opacity-70 font-medium">25 ตุลาคม</div>
+                            <div class="text-xs opacity-60 mt-2">ด้วยรักและความเป็นห่วงจาก เด็กน้อยคนหนึ่ง</div>
+                        </div>
+                    </div>
+                    
+                    <button 
+                        id="closeLetter"
+                        class="absolute top-3 right-3 w-8 h-8 bg-pink-500 text-white rounded-full text-sm hover:bg-pink-600 transition-colors font-bold"
+                    >
+                        ×
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ปุ่มกลับอยู่ล่างสุด -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 px-4">
+            <button 
+                id="backFromLetter"
+                class="bg-gradient-to-r from-gray-600 to-gray-700 hover:from-gray-700 hover:to-gray-800 text-white font-bold py-3 px-6 mobile-button rounded-full text-lg transition-all duration-300 transform hover:scale-105 shadow-lg fade-in"
+                style="animation-delay: 0.6s;"
+            >
+                ← กลับหน้าก่อน
+            </button>
+        </div>
+        </div>
+    </main>
+
+    <!-- หน้าวันเกิด -->
+    <main id="birthdayPage" class="h-full flex flex-col items-center justify-center relative hidden">
+        <!-- ดาวประดับเพิ่มเติม -->
+        <div class="absolute top-5 left-5 text-pink-400 text-xl sparkle">🎈</div>
+        <div class="absolute top-10 right-5 text-pink-300 text-lg sparkle" style="animation-delay: 0.3s;">🎊</div>
+        <div class="absolute bottom-5 left-10 text-pink-500 text-xl sparkle" style="animation-delay: 0.8s;">🎁</div>
+        <div class="absolute bottom-10 right-5 text-pink-400 text-lg sparkle" style="animation-delay: 1.2s;">🎉</div>
+        <div class="absolute top-1/4 left-5 text-pink-300 text-sm sparkle" style="animation-delay: 0.6s;">✨</div>
+        <div class="absolute top-1/3 right-10 text-pink-400 text-sm sparkle" style="animation-delay: 1.4s;">⭐</div>
+        
+       <div class="w-32 h-32 mx-auto bg-gradient-to-br from-pink-400 to-pink-600 rounded-full flex items-center justify-center overflow-hidden shadow-lg shadow-pink-500/30">
+    <img src="img/ดาวน์โหลด.jpg" alt="รูปภาพของแป้ง" class="w-full h-full object-cover">
+    </div>
+            
+            <h1 class="text-5xl md:text-7xl mobile-main-title font-bold mb-6 gradient-text slide-in" style="animation-delay: 0.2s;">
+                สุขสันต์วันเกิดนะแป้ง! 🎂
+            </h1>
+            
+            <div class="text-2xl md:text-3xl mobile-title font-semibold mb-4 text-pink-300 slide-in" style="animation-delay: 0.4s;">
+                25 ตุลาคม 🎈
+            </div>
+            
+            <div class="bg-gray-900/50 backdrop-blur-sm rounded-2xl p-8 mb-8 mobile-spacing border border-pink-500/20 slide-in" style="animation-delay: 0.6s;">
+                <p class="text-lg md:text-xl mobile-subtitle leading-relaxed text-gray-200 mb-4">
+                    ขอให้แป้งมีความสุขมากๆ ในวันเกิดปีนี้นะ! 🌟
+                </p>
+                <p class="text-lg md:text-xl mobile-subtitle leading-relaxed text-gray-200 mb-4">
+                    ขอให้สิ่งดีๆ เข้ามาในชีวิต สุขภาพแข็งแรง 💪
+                </p>
+                <p class="text-lg md:text-xl mobile-subtitle leading-relaxed text-gray-200 mb-4">
+                    ขอให้ทุกความฝันเป็นจริง และมีรอยยิ้มทุกวัน 😊
+                </p>
+                <p class="text-xl md:text-2xl mobile-title font-bold text-pink-300">
+                    Happy Birthday! 🎉✨🎂
+                </p>
+            </div>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center px-4">
+                <button 
+                    id="letterBtn"
+                    class="bg-gradient-to-r from-pink-500 to-pink-600 hover:from-pink-600 hover:to-pink-700 text-white font-bold py-3 px-6 mobile-button rounded-full text-lg transition-all duration-300 transform hover:scale-105 shadow-lg slide-in"
+                    style="animation-delay: 0.8s;"
+                >
+                    จดหมายพิเศษ 💌
+                </button>
+                <button 
+                    id="backBtn"
+                    class="bg-gradient-to-r from-gray-600 to-gray-700 hover:from-gray-700 hover:to-gray-800 text-white font-bold py-3 px-6 mobile-button rounded-full text-lg transition-all duration-300 transform hover:scale-105 shadow-lg slide-in"
+                    style="animation-delay: 0.8s;"
+                >
+                    ← กลับหน้าแรก
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const welcomePage = document.getElementById('welcomePage');
+        const birthdayPage = document.getElementById('birthdayPage');
+        const letterPage = document.getElementById('letterPage');
+        const enterBtn = document.getElementById('enterBtn');
+        const backBtn = document.getElementById('backBtn');
+        const letterBtn = document.getElementById('letterBtn');
+        const backFromLetter = document.getElementById('backFromLetter');
+        const mainLetter = document.getElementById('mainLetter');
+        const letterContent = document.getElementById('letterContent');
+        const closeLetter = document.getElementById('closeLetter');
+
+        enterBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // ซ่อนหน้าแรกด้วยอนิเมชัน
+            welcomePage.classList.add('slide-out');
+            
+            setTimeout(() => {
+                welcomePage.classList.add('hidden');
+                birthdayPage.classList.remove('hidden');
+                
+                // เพิ่มอนิเมชันให้องค์ประกอบในหน้าวันเกิด
+                const elements = birthdayPage.querySelectorAll('.slide-in');
+                elements.forEach((el, index) => {
+                    el.style.opacity = '0';
+                    el.style.transform = 'translateX(-50px)';
+                    
+                    setTimeout(() => {
+                        el.style.transition = 'all 0.6s ease-out';
+                        el.style.opacity = '1';
+                        el.style.transform = 'translateX(0)';
+                    }, index * 200);
+                });
+            }, 600);
+        });
+
+        backBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // ซ่อนหน้าวันเกิดด้วยอนิเมชัน
+            birthdayPage.classList.add('slide-out');
+            
+            setTimeout(() => {
+                birthdayPage.classList.add('hidden');
+                birthdayPage.classList.remove('slide-out');
+                welcomePage.classList.remove('hidden', 'slide-out');
+                
+                // รีเซ็ตอนิเมชันหน้าแรก
+                const welcomeElements = welcomePage.querySelectorAll('.fade-in');
+                welcomeElements.forEach(el => {
+                    el.style.animation = 'none';
+                    setTimeout(() => {
+                        el.style.animation = 'fadeIn 0.8s ease-out';
+                    }, 10);
+                });
+            }, 600);
+        });
+
+        letterBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            birthdayPage.classList.add('slide-out');
+            
+            setTimeout(() => {
+                birthdayPage.classList.add('hidden');
+                birthdayPage.classList.remove('slide-out');
+                letterPage.classList.remove('hidden');
+                
+                // เพิ่มอนิเมชันให้หน้าจดหมาย
+                const elements = letterPage.querySelectorAll('.fade-in');
+                elements.forEach((el, index) => {
+                    el.style.opacity = '0';
+                    el.style.transform = 'translateY(30px)';
+                    
+                    setTimeout(() => {
+                        el.style.transition = 'all 0.8s ease-out';
+                        el.style.opacity = '1';
+                        el.style.transform = 'translateY(0)';
+                    }, index * 300);
+                });
+            }, 600);
+        });
+
+        backFromLetter.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            letterPage.classList.add('slide-out');
+            
+            setTimeout(() => {
+                letterPage.classList.add('hidden');
+                letterPage.classList.remove('slide-out');
+                birthdayPage.classList.remove('hidden');
+                
+                // รีเซ็ตอนิเมชันหน้าวันเกิด
+                const elements = birthdayPage.querySelectorAll('.slide-in');
+                elements.forEach((el, index) => {
+                    el.style.opacity = '0';
+                    el.style.transform = 'translateX(-50px)';
+                    
+                    setTimeout(() => {
+                        el.style.transition = 'all 0.6s ease-out';
+                        el.style.opacity = '1';
+                        el.style.transform = 'translateX(0)';
+                    }, index * 200);
+                });
+            }, 600);
+        });
+
+        // เปิด/ปิดจดหมาย
+        mainLetter.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            mainLetter.classList.add('hidden');
+            letterContent.classList.remove('hidden');
+            
+            setTimeout(() => {
+                letterContent.style.transform = 'scale(1)';
+                letterContent.style.opacity = '1';
+            }, 50);
+        });
+
+        closeLetter.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            letterContent.style.transform = 'scale(0.95)';
+            letterContent.style.opacity = '0';
+            
+            setTimeout(() => {
+                letterContent.classList.add('hidden');
+                mainLetter.classList.remove('hidden');
+            }, 500);
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99325c28856ff4cf',t:'MTc2MTIzNDMxMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
